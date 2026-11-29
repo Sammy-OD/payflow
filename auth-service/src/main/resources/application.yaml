@@ -19,5 +19,14 @@ spring:
         type:
           preferred_instant_jdbc_type: TIMESTAMP
 
+  config:
+    import: optional:file:.env[.properties]
+
 server:
   port: ${SERVER_PORT:8081}
+
+payflow:
+  jwt:
+    secret: ${JWT_SECRET:}      # no default on purpose: the app must not start without it
+    issuer: payflow-auth
+    access-token-ttl: 15m

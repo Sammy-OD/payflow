@@ -26,6 +26,16 @@ public abstract class ApiException extends RuntimeException {
         }
     }
 
-    // Add more as you need them, e.g.:
-    // public static class NotFound extends ApiException { ... HttpStatus.NOT_FOUND ... }
+    public static class Unauthorized extends ApiException {
+        public Unauthorized(String message) {
+            super(HttpStatus.UNAUTHORIZED, message);
+        }
+    }
+
+    /** 404: the thing asked for doesn't exist. */
+    public static class NotFound extends ApiException {
+        public NotFound(String message) {
+            super(HttpStatus.NOT_FOUND, message);
+        }
+    }
 }
